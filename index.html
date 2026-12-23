@@ -213,6 +213,17 @@
   .clients a.guest:hover span{color:inherit}
   .clients a.guest strong{font-weight:700}
 
+  @media (min-width:901px){
+    #m-about{position:relative;overflow:hidden}
+    #m-about .about-inner{display:flex;justify-content:flex-end}
+    #m-about .about-inner>div:last-child{position:relative;width:min(56%,62ch);text-shadow:0 1px 12px rgba(0,0,0,.9)}
+    #m-about .about-photo{position:absolute;top:0;bottom:0;left:0;width:82%}
+    #m-about .about-photo img{width:100%;height:100%;max-height:none;object-fit:cover}
+    #m-about .about-photo::after{content:"";position:absolute;inset:0;pointer-events:none;
+      background:linear-gradient(90deg,rgba(0,0,0,.1),rgba(0,0,0,.45) 45%,rgba(0,0,0,.68) 75%,#000),linear-gradient(#000,transparent 10%,transparent 90%,#000)}
+  }
+  @media (max-width:900px){#m-about .about-photo{order:2}}
+
   .about{position:relative;z-index:5;background:var(--black);padding:clamp(36px,6vw,80px) var(--pad)}
   .about-inner{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(28px,6vw,88px);align-items:center;max-width:1300px;margin:0 auto}
   .about-photo img{width:auto;max-width:100%;height:auto;max-height:min(72vh,720px);max-height:min(72svh,720px)}
