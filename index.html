@@ -209,6 +209,10 @@
   .clients b{font:800 clamp(1.25rem,3vw,2.4rem)/1.15 "Montserrat",sans-serif;letter-spacing:-.035em}
   .clients span{color:var(--muted);font-size:clamp(.9rem,1.2vw,1.05rem)}
 
+  .clients a.guest{justify-content:flex-start;gap:.35em;margin-top:-12px;padding:0 0 16px}
+  .clients a.guest:hover span{color:inherit}
+  .clients a.guest strong{font-weight:700}
+
   .about{position:relative;z-index:5;background:var(--black);padding:clamp(36px,6vw,80px) var(--pad)}
   .about-inner{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(28px,6vw,88px);align-items:center;max-width:1300px;margin:0 auto}
   .about-photo img{width:auto;max-width:100%;height:auto;max-height:min(72vh,720px);max-height:min(72svh,720px)}
@@ -348,7 +352,12 @@ try{
         </div>
       </div>
     </div>
-    <div class="m-sec" id="m-about"><h2 data-i="nav.about">About</h2><div class="m-about" id="m-about-text"></div></div>
+    <div class="m-sec" id="m-about">
+      <div class="about-inner">
+        <div class="about-photo"><img src="photos/music/about.jpg" alt="Mees Putman" loading="lazy" decoding="async" onerror="this.closest('.about-inner').style.display='block';this.parentElement.remove()"></div>
+        <div><h2 data-i="nav.about">About</h2><div class="m-about" id="m-about-text"></div></div>
+      </div>
+    </div>
     <div class="m-sec" id="m-listen"><h2 data-i="nav.listen">Listen</h2><div class="m-videos" id="m-videos"></div></div>
     <div class="m-sec m-book" id="m-book"><h2 data-i="nav.book">Book</h2><p id="m-book-text"></p><a class="btn" id="m-book-btn" href="#contact" data-i="m.touch">Get in touch</a></div>
   </section>
@@ -382,18 +391,6 @@ try{
       <div id="work-rows"></div>
     </div>
 
-    <div class="clients" id="clients">
-      <h2 data-i="h.clients">Worked with</h2>
-      <ul>
-        <li><a href="https://emmetcohen.com/" target="_blank" rel="noopener"><b>Emmet Cohen</b><span>TivoliVredenburg</span></a></li>
-        <li><a href="https://consam.nl/" target="_blank" rel="noopener"><b>Conservatorium van Amsterdam</b></a></li>
-        <li><a href="https://www.opera-academy.nl/" target="_blank" rel="noopener"><b>Dutch National Opera Academy</b></a></li>
-        <li><a href="https://www.koncon.nl/" target="_blank" rel="noopener"><b>Koninklijk Conservatorium Den Haag</b></a></li>
-        <li><a href="https://supersonicjazz.nl/artist/chicks" target="_blank" rel="noopener"><b>C.H.I.C.K.S</b><span>Super-Sonic Jazz Festival</span></a></li>
-        <li><a href="https://valvetronic.nl/" target="_blank" rel="noopener"><b>Valvetronic</b><span>Orange Jazz Days</span></a></li>
-      </ul>
-    </div>
-
     <div class="about" id="about">
       <div class="about-inner">
         <div class="about-photo"><img id="img-about" alt="Mees Putman" loading="lazy" decoding="async"></div>
@@ -402,6 +399,19 @@ try{
           <div class="about-text" id="about-text"></div>
         </div>
       </div>
+    </div>
+
+    <div class="clients" id="clients">
+      <h2 data-i="h.clients">Worked with</h2>
+      <ul>
+        <li><a href="https://emmetcohen.com/" target="_blank" rel="noopener"><b>Emmet Cohen</b><span>TivoliVredenburg</span></a>
+          <a class="guest" href="https://www.bennybenackjazz.com/" target="_blank" rel="noopener"><span data-i="h.with">with</span> <strong>Benny Benack III</strong></a></li>
+        <li><a href="https://consam.nl/" target="_blank" rel="noopener"><b>Conservatorium van Amsterdam</b></a></li>
+        <li><a href="https://www.opera-academy.nl/" target="_blank" rel="noopener"><b>Dutch National Opera Academy</b></a></li>
+        <li><a href="https://www.koncon.nl/" target="_blank" rel="noopener"><b>Koninklijk Conservatorium Den Haag</b></a></li>
+        <li><a href="https://supersonicjazz.nl/artist/chicks" target="_blank" rel="noopener"><b>C.H.I.C.K.S</b><span>Super-Sonic Jazz Festival</span></a></li>
+        <li><a href="https://valvetronic.nl/" target="_blank" rel="noopener"><b>Valvetronic</b><span>Orange Jazz Days, TivoliVredenburg</span></a></li>
+      </ul>
     </div>
   </section>
 
@@ -510,7 +520,8 @@ const I = {
   "h.sticker":   ["Open for projects", "Open voor projecten"],
   "h.see":       ["See the work", "Bekijk het werk"],
   "h.work":      ["Selected work", "Geselecteerd werk"],
-  "h.clients":   ["Worked with", "Gewerkt voor"],
+  "h.clients":   ["Worked with", "Gewerkt met"],
+  "h.with":      ["with", "met"],
   "h.about":     ["About", "Over mij"],
   "c.hint":      ["Click the paper plane", "Klik op het papieren vliegtuigje"],
   "c.phone":     ["Phone", "Telefoon"],
