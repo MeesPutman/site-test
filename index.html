@@ -129,26 +129,20 @@
   .m-hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:linear-gradient(160deg,#6a2709,#1a0802)}
   .m-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;filter:brightness(.7)}
   .m-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(20,6,0,.2),rgba(20,6,0,.05) 40%,rgba(20,6,0,.8));pointer-events:none}
-  .m-hero .in{position:relative;z-index:2;padding:0 var(--pad) clamp(40px,9vh,96px)}
-  .m-hero h1{font:900 clamp(3rem,10vw,9rem)/.92 "Montserrat",sans-serif;letter-spacing:-.05em;color:#fff}
-  .m-hero p{margin-top:14px;font-size:clamp(.7rem,1.1vw,.9rem);letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
-  .m-btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
-  .m-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:999px;border:1.5px solid rgba(243,233,216,.5);color:#fff;text-decoration:none;font-size:.95rem;transition:background .3s,color .3s,border-color .3s}
-  .m-btn:hover{background:var(--yellow);border-color:var(--yellow);color:var(--brown-deep)}
-  .m-btn.solid{background:var(--yellow);border-color:var(--yellow);color:var(--brown-deep)}
-  .m-btn.solid:hover{background:#fff;border-color:#fff}
-  .m-sec{scroll-margin-top:var(--nav-h);padding:clamp(56px,9vw,120px) var(--pad)}
-  .m-sec h2{font:500 .85rem "Montserrat",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:clamp(18px,3vw,34px)}
-  .m-about{max-width:46rem}
-  .m-about p{font-size:clamp(1.05rem,1.6vw,1.3rem);line-height:1.7;margin-bottom:1em}
-  .m-sec.alt{background:var(--brown-deep)}
+  .m-btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:clamp(18px,2.4vw,30px)}
+  .hero-text .m-btns .btn{position:static;opacity:1;visibility:visible}
+  .m-hero-text{bottom:clamp(40px,9vh,96px)}
+  .m-sec{scroll-margin-top:var(--nav-h);padding:clamp(48px,7vw,96px) var(--pad);background:var(--black)}
+  .m-sec h2{color:var(--gold);font-size:clamp(2.8rem,6.5vw,5.2rem);margin-bottom:clamp(14px,2vw,26px)}
+  .m-about{max-width:60ch}
+  .m-about p{color:var(--yellow);font-size:clamp(1rem,1.2vw,1.1rem);margin-bottom:1em}
   .m-videos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:var(--gap)}
   .m-video{position:relative;aspect-ratio:16/9;background:#000 center/cover;border:0;padding:0;overflow:hidden;cursor:pointer;display:block;width:100%}
   .m-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
   .m-video::after{content:"";position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;background:var(--yellow) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%232e1103' d='M9 6.5v11l9-5.5z'/%3E%3C/svg%3E") center/54% no-repeat;transition:transform .4s var(--ease)}
   .m-video:hover::after{transform:scale(1.12)}
   .m-video.playing::after{display:none}
-  .m-book p{max-width:34rem;font-size:clamp(1.05rem,1.6vw,1.25rem);margin-bottom:26px}
+  .m-book p{max-width:60ch;color:var(--yellow);font-size:clamp(1rem,1.2vw,1.1rem);margin-bottom:26px}
   .page{display:none}
   .page.active{display:block;animation:fade .35s ease}
   @keyframes fade{from{opacity:0}to{opacity:1}}
@@ -327,7 +321,7 @@ try{
       </a>
       <a class="half" href="#music" aria-label="Music">
         <img src="photos/start/music.jpg" alt="" onerror="this.remove()">
-        <div class="label"><b data-i="ch.music">Music</b><i data-i="tag.music">Trumpet &amp; Flugelhorn</i><em data-i="ch.enter">Enter &rarr;</em></div>
+        <div class="label"><b data-i="ch.music">Music</b><i data-i="ch.musicsub">Trumpet</i><em data-i="ch.enter">Enter &rarr;</em></div>
       </a>
     </div>
   </section>
@@ -335,18 +329,18 @@ try{
   <section class="page" id="page-music">
     <div class="m-hero">
       <img id="m-hero-img" src="photos/music/hero.jpg" alt="" onerror="this.remove()">
-      <div class="in">
-        <h1 data-i="ch.music">Music</h1>
-        <p data-i="tag.music"></p>
+      <div class="hero-text m-hero-text">
+        <h1><span>Mees</span><span>Putman</span></h1>
+        <p class="tag" data-i="tag.music">Music</p>
         <div class="m-btns">
-          <a class="m-btn solid" href="#music" data-scroll="m-listen" data-i="nav.listen">Listen</a>
-          <a class="m-btn" href="#music" data-scroll="m-book" data-i="m.touch">Get in touch</a>
+          <a class="btn" href="#music" data-scroll="m-listen" data-i="nav.listen">Listen</a>
+          <a class="btn" href="#music" data-scroll="m-book" data-i="m.touch">Get in touch</a>
         </div>
       </div>
     </div>
     <div class="m-sec" id="m-about"><h2 data-i="nav.about">About</h2><div class="m-about" id="m-about-text"></div></div>
-    <div class="m-sec alt" id="m-listen"><h2 data-i="nav.listen">Listen</h2><div class="m-videos" id="m-videos"></div></div>
-    <div class="m-sec m-book" id="m-book"><h2 data-i="nav.book">Book</h2><p id="m-book-text"></p><a class="m-btn solid" id="m-book-btn" href="#contact" data-i="m.touch">Get in touch</a></div>
+    <div class="m-sec" id="m-listen"><h2 data-i="nav.listen">Listen</h2><div class="m-videos" id="m-videos"></div></div>
+    <div class="m-sec m-book" id="m-book"><h2 data-i="nav.book">Book</h2><p id="m-book-text"></p><a class="btn" id="m-book-btn" href="#contact" data-i="m.touch">Get in touch</a></div>
   </section>
 
   <section class="page" id="page-home">
@@ -461,13 +455,13 @@ const SITE = {
 };
 
 const MUSIC = {
-  tagline: "Trumpet & Flugelhorn",
+  tagline: "Music",
   about: [
-    "Trumpeter and flugelhorn player Mees Putman (2008) is a young musician from Utrecht, active on the Dutch jazz scene. Alongside music, he works as a photographer and filmmaker.",
-    "Music has been part of his life from the start: at the Kathedrale Koorschool Utrecht he had singing, choir and music lessons every day. At the age of nine he took up the trumpet, studying with Jon Staekenborg. He took part in Trajectum (2020\u20132022), the young talent programme of the Utrecht music school DUMS, where he was coached by Paul van de Calseijde and Gerben Klein Willink, and he played in the Domstad Jeugd Orkest.",
-    "Since 2022 Mees has studied at the Junior Jazz College of the Conservatorium van Amsterdam, where Suzan Veneman is his main teacher. Before her, his main teachers were Niels Tausk and Robbert Scherpenisse. His ensemble teachers include Alice Leggett, Linus Eppinger, Yoran Vroom, Folkert Oosterbeek and Eran Har Even.",
-    "He is trumpeter in the Jong Jazz Orchestra of the Concertgebouw (Jong JOC), conducted by Chris Muller. At sixteen he made his debut in the Royal Concertgebouw with the orchestra. Mees also plays in the band of composer and singer-songwriter Linde Geboers.",
-    "Together with pianist and composer Samuel Frerichs he forms the <strong>Putman &amp; Frerichs Duo</strong>. The two met in the Jong JOC. With trumpet and piano they create a sound of their own, built on interaction and improvisation. The duo moves between its own arrangements of jazz standards, original compositions and modern jazz, and leaves plenty of room for improvisation."
+    "Trumpeter Mees Putman (2008) is a young musician from Utrecht who is active on the Dutch jazz scene. As well as music, he works as a photographer and filmmaker.",
+    "Music has been a part of his life from an early age: at the Kathedrale Koorschool Utrecht, he had singing, choir and music lessons every day. At the age of ten, he began learning the trumpet under Jón Staekenborg. He took part in Trajectum, the young talent programme of the Utrecht music school DUMS, where he was taught by Paul van de Calseijde and Gerben Klein Willink. He also played in the Domstad Jeugd Orkest.",
+    "Since 2022, Mees has been studying at the Junior Jazz College of the Conservatorium van Amsterdam, where Suzan Veneman is his current principal subject teacher. Prior to that, he took principal subject lessons with Niels Tausk and Robbert Scherpenisse. His ensemble teachers include Alice Leggett, Linus Eppinger, Yoran Vroom, Folkert Oosterbeek and Eran Har Even.",
+    "He is a trumpeter in the Jong Jazz Orchestra of the Concertgebouw (Jong JOC), conducted by Chris Muller. At sixteen he made his debut in the Royal Concertgebouw with the orchestra. Mees also plays in the band of composer and singer-songwriter Linde Geboers.",
+    "Together with pianist and composer Samuel Frerichs, he forms the Putman &amp; Frerichs Duo. They met whilst playing in the Jong JOC. With trumpet and piano, they create a distinctive sound centred on interaction and improvisation. The duo’s repertoire ranges from their own arrangements of jazz standards and original compositions to modern jazz, whilst leaving plenty of room for improvisation."
   ],
   videos: [],
   book: "Looking for live music at your venue or event? Mees plays solo projects and in duo with pianist Samuel Frerichs. Send a message and we'll figure it out."
@@ -475,7 +469,8 @@ const MUSIC = {
 
 const I = {
   "tag.photo":   ["Photography &amp; Cinematography", "Fotografie &amp; Cinematografie"],
-  "tag.music":   ["Trumpet &amp; Flugelhorn", "Trompet &amp; Flugelhorn"],
+  "tag.music":   ["Music", "Muziek"],
+  "ch.musicsub": ["Trumpet", "Trompet"],
   "nav.people":  ["People", "Mensen"],
   "nav.street":  ["Street", "Straat"],
   "nav.concert": ["Concert", "Concert"],
@@ -500,7 +495,7 @@ const I = {
 };
 let LANG = "en";
 try { LANG = localStorage.getItem("lang") || ""; } catch(e){}
-if (LANG !== "nl" && LANG !== "en") LANG = /^nl/i.test(navigator.language || "") ? "nl" : "en";
+if (LANG !== "nl") LANG = "en";
 const t = k => I[k][LANG === "nl" ? 1 : 0];
 const gal = g => t("nav." + g);
 
@@ -511,12 +506,12 @@ SITE.about_nl = [
   "Kijk gerust even rond."
 ];
 MUSIC.about_nl = [
-  "Trompettist en flugelhornspeler Mees Putman (2008) is een jonge muzikant uit Utrecht, actief in de Nederlandse jazzscene. Naast muziek werkt hij als fotograaf en filmmaker.",
-  "Muziek was er van jongs af aan: op de Kathedrale Koorschool Utrecht kreeg hij elke dag zang-, koor- en muziekles. Op zijn negende begon hij met trompet, bij Jon Staekenborg. Hij deed mee aan Trajectum (2020\u20132022), het jongtalentenprogramma van de Utrechtse muziekschool DUMS, waar hij les had van Paul van de Calseijde en Gerben Klein Willink. Ook speelde hij in het Domstad Jeugd Orkest.",
-  "Sinds 2022 studeert Mees aan het Junior Jazz College van het Conservatorium van Amsterdam, waar Suzan Veneman zijn hoofdvakdocent is. Daarvóór had hij hoofdvakles van Niels Tausk en Robbert Scherpenisse. Zijn ensembledocenten zijn onder anderen Alice Leggett, Linus Eppinger, Yoran Vroom, Folkert Oosterbeek en Eran Har Even.",
-  "Hij is trompettist in het Jong Jazz Orchestra of the Concertgebouw (Jong JOC) onder leiding van Chris Muller. Op zijn zestiende debuteerde hij met het orkest in het Koninklijk Concertgebouw. Ook speelt Mees in de band van componist en singer-songwriter Linde Geboers.",
-  "Samen met pianist en componist Samuel Frerichs vormt hij het <strong>Putman &amp; Frerichs Duo</strong>. Ze leerden elkaar kennen in het Jong JOC. Met trompet en piano creëren ze een eigen sound waarin interactie en improvisatie centraal staan. Het duo varieert tussen eigen arrangementen van jazzstandards, eigen composities en moderne jazz, en laat alle ruimte voor improvisatie."
-];
+    "Trompettist Mees Putman (2008) is een jonge muzikant uit Utrecht, actief in de Nederlandse jazzscene. Naast muziek werkt hij als fotograaf en filmmaker.",
+    "Muziek was er van jongs af aan: op de Kathedrale Koorschool Utrecht kreeg hij elke dag zang-, koor- en muziekles. Op zijn negende begon hij met trompet, bij Jón Staekenborg. Hij deed mee aan Trajectum, het jongtalentenprogramma van de Utrechtse muziekschool DUMS, waar hij lessen had van Paul van de Calseijde en Gerben Klein Willink. Ook speelde hij in het Domstad Jeugd Orkest.",
+    "Sinds 2022 studeert Mees aan het Junior Jazz College van het Conservatorium van Amsterdam, waar Suzan Veneman zijn huidige hoofdvakdocent is. Daarvoor had hij hoofdvakles van Niels Tausk en Robbert Scherpenisse. Hij heeft o.a. ensemblelessen gehad van Alice Leggett, Linus Eppinger, Yoran Vroom, Folkert Oosterbeek en Eran Har Even.",
+    "Hij is trompettist in het Jong Jazz Orchestra of the Concertgebouw (Jong JOC) onder leiding van Chris Muller. Op zijn zestiende debuteerde hij met het orkest in het Koninklijk Concertgebouw. Ook speelt Mees in de band van componist en singer-songwriter Linde Geboers.",
+    "Samen met pianist componist Samuel Frerichs vormt hij het Putman &amp; Frerichs Duo. Ze leerden elkaar kennen in het Jong JOC. Met trompet en piano creëren ze een eigen sound waarin interactie en improvisatie centraal staan. Het duo varieert tussen eigen arrangementen van jazzstandards, eigen composities en moderne jazz, en laat alle ruimte voor improvisatie."
+  ];
 MUSIC.book_nl = "Op zoek naar livemuziek voor je zaak of evenement? Mees speelt solo en in duo met pianist Samuel Frerichs. Stuur een bericht en we kijken wat er mogelijk is.";
 
 const PHOTOS = {
