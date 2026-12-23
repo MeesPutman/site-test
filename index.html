@@ -84,7 +84,20 @@
   body[data-side="choose"] .nav{opacity:0;pointer-events:none}
   body[data-side="music"] .links.photo,body[data-side="choose"] .links.photo{display:none}
   body:not([data-side="music"]) .links.music{display:none}
-  @media (max-width:520px){.links a.hide-s{display:none}.links.music{gap:10px}.links a{font-size:.95rem}}
+  @media (max-width:520px){.links a.hide-s{display:none}.links.music{gap:8px}}
+  .lang-btn{background:none;border:0;color:var(--muted);font:500 .78rem "Montserrat",sans-serif;letter-spacing:.12em;cursor:pointer;padding:8px 2px;min-height:40px;margin-left:clamp(10px,2vw,22px);white-space:nowrap}
+  .lang-btn b{color:#fff;font-weight:800}
+  .lang-btn:hover{color:var(--yellow)}
+  .choose .lang-btn{position:absolute;z-index:6;top:clamp(14px,3vh,30px);right:var(--pad);margin:0}
+  body[data-side="choose"] .nav .lang-btn{display:none}
+  .lang-btn.foot,.foot-switch{display:none}
+  .foot-switch{color:var(--gold);text-decoration:none;margin-left:14px}
+  @media (max-width:520px){
+    .links a.switch{display:none}
+    .links a::after{left:2px;right:2px}
+    body[data-side="music"] .fs-photo,body:not([data-side="music"]) .fs-music{display:inline}
+  }
+  @media (max-width:700px){.nav .lang-btn{display:none}.lang-btn.foot{display:inline-block;margin-left:14px}}
   .links a.switch{color:var(--gold)}
   .links a.switch:hover{color:#fff}
 
@@ -258,8 +271,8 @@
     .nav{gap:6px;padding-inline:max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-right))}
     .brand-name{font-size:.94rem}
     .brand-tag{display:block;font-size:.42rem;letter-spacing:.05em;margin-top:3px}
-    .links{gap:8px}
-    .links a{font-size:.88rem;padding:8px 2px;min-height:40px}
+    .links{gap:5px}
+    .links a{font-size:.8rem;padding:8px 2px;min-height:40px}
     .lb-credit{left:8px;bottom:8px;font-size:.58rem;padding:4px 8px}
     .stage-ui{font-size:.85rem}
   }
@@ -287,32 +300,34 @@ try{
 <nav class="nav" id="nav" aria-label="Main">
   <a class="brand" id="brand" href="#home"><span class="brand-name">Mees Putman</span><span class="brand-tag" id="brand-tag">Photography &amp; Cinematography</span></a>
   <div class="links music">
-    <a href="#music" data-scroll="m-about" class="hide-s">About</a>
-    <a href="#music" data-scroll="m-listen">Listen</a>
-    <a href="#music" data-scroll="m-book">Book</a>
-    <a href="#contact" data-page="contact">Contact</a>
-    <a href="#home" class="switch">Photography</a>
+    <a href="#music" data-scroll="m-about" class="hide-s" data-i="nav.about">About</a>
+    <a href="#music" data-scroll="m-listen" data-i="nav.listen">Listen</a>
+    <a href="#music" data-scroll="m-book" data-i="nav.book">Book</a>
+    <a href="#contact" data-page="contact" data-i="nav.contact">Contact</a>
+    <a href="#home" class="switch" data-i="nav.photo">Photography</a>
   </div>
   <div class="links photo">
-    <a href="#people" data-page="people">People</a>
-    <a href="#street" data-page="street">Street</a>
-    <a href="#concert" data-page="concert">Concert</a>
-    <a href="#contact" data-page="contact">Contact</a>
-    <a href="#music" class="switch">Music</a>
+    <a href="#people" data-page="people" data-i="nav.people">People</a>
+    <a href="#street" data-page="street" data-i="nav.street">Street</a>
+    <a href="#concert" data-page="concert" data-i="nav.concert">Concert</a>
+    <a href="#contact" data-page="contact" data-i="nav.contact">Contact</a>
+    <a href="#music" class="switch" data-i="nav.music">Music</a>
   </div>
+  <button class="lang-btn" type="button" id="lang-nav" aria-label="Language / Taal"></button>
 </nav>
 
 <main>
   <section class="page" id="page-choose">
     <div class="choose">
       <div class="logo"><span>Mees Putman</span></div>
+      <button class="lang-btn" type="button" id="lang-choose" aria-label="Language / Taal"></button>
       <a class="half" href="#home" aria-label="Photography">
         <img src="photos/start/photography.jpg" alt="" onerror="this.remove()">
-        <div class="label"><b>Photography</b><i>Photography &amp; Cinematography</i><em>Enter &rarr;</em></div>
+        <div class="label"><b data-i="ch.photo">Photography</b><i data-i="tag.photo">Photography &amp; Cinematography</i><em data-i="ch.enter">Enter &rarr;</em></div>
       </a>
       <a class="half" href="#music" aria-label="Music">
         <img src="photos/start/music.jpg" alt="" onerror="this.remove()">
-        <div class="label"><b>Music</b><i>Trumpet &amp; Flugelhorn</i><em>Enter &rarr;</em></div>
+        <div class="label"><b data-i="ch.music">Music</b><i data-i="tag.music">Trumpet &amp; Flugelhorn</i><em data-i="ch.enter">Enter &rarr;</em></div>
       </a>
     </div>
   </section>
@@ -321,17 +336,17 @@ try{
     <div class="m-hero">
       <img id="m-hero-img" src="photos/music/hero.jpg" alt="" onerror="this.remove()">
       <div class="in">
-        <h1>Music</h1>
-        <p id="m-tagline"></p>
+        <h1 data-i="ch.music">Music</h1>
+        <p data-i="tag.music"></p>
         <div class="m-btns">
-          <a class="m-btn solid" href="#music" data-scroll="m-listen">Listen</a>
-          <a class="m-btn" href="#music" data-scroll="m-book">Get in touch</a>
+          <a class="m-btn solid" href="#music" data-scroll="m-listen" data-i="nav.listen">Listen</a>
+          <a class="m-btn" href="#music" data-scroll="m-book" data-i="m.touch">Get in touch</a>
         </div>
       </div>
     </div>
-    <div class="m-sec" id="m-about"><h2>About</h2><div class="m-about" id="m-about-text"></div></div>
-    <div class="m-sec alt" id="m-listen"><h2>Listen</h2><div class="m-videos" id="m-videos"></div></div>
-    <div class="m-sec m-book" id="m-book"><h2>Book</h2><p id="m-book-text"></p><a class="m-btn solid" id="m-book-btn" href="#contact">Get in touch</a></div>
+    <div class="m-sec" id="m-about"><h2 data-i="nav.about">About</h2><div class="m-about" id="m-about-text"></div></div>
+    <div class="m-sec alt" id="m-listen"><h2 data-i="nav.listen">Listen</h2><div class="m-videos" id="m-videos"></div></div>
+    <div class="m-sec m-book" id="m-book"><h2 data-i="nav.book">Book</h2><p id="m-book-text"></p><a class="m-btn solid" id="m-book-btn" href="#contact" data-i="m.touch">Get in touch</a></div>
   </section>
 
   <section class="page" id="page-home">
@@ -341,13 +356,13 @@ try{
         <div class="card" id="card">
           <div class="slides" id="slides"></div>
           <div class="card-shade" id="card-shade"></div>
-          <div class="sticker-wrap"><a class="sticker" href="#contact">Open for projects</a></div>
+          <div class="sticker-wrap"><a class="sticker" href="#contact" data-i="h.sticker">Open for projects</a></div>
         </div>
 
         <div class="hero-text" id="hero-text">
           <h1 id="site-name"></h1>
           <p class="tag" id="site-tagline"></p>
-          <a class="btn" id="hero-btn" href="#work">See the work</a>
+          <a class="btn" id="hero-btn" href="#work" data-i="h.see">See the work</a>
         </div>
 
         <div class="hero-meta">
@@ -359,7 +374,7 @@ try{
     </div>
 
     <div class="work-sec" id="work">
-      <p class="work-label">Selected work</p>
+      <p class="work-label" data-i="h.work">Selected work</p>
       <div id="work-rows"></div>
     </div>
 
@@ -367,7 +382,7 @@ try{
       <div class="about-inner">
         <div class="about-photo"><img id="img-about" alt="Mees Putman" loading="lazy" decoding="async"></div>
         <div>
-          <h2>About</h2>
+          <h2 data-i="h.about">About</h2>
           <div class="about-text" id="about-text"></div>
         </div>
       </div>
@@ -375,17 +390,17 @@ try{
   </section>
 
   <section class="page gallery-page" id="page-people">
-    <h1 class="page-title">People</h1>
+    <h1 class="page-title" data-i="nav.people">People</h1>
     <div class="grid" id="grid-people"></div>
   </section>
 
   <section class="page gallery-page" id="page-street">
-    <h1 class="page-title">Street</h1>
+    <h1 class="page-title" data-i="nav.street">Street</h1>
     <div class="grid" id="grid-street"></div>
   </section>
 
   <section class="page gallery-page" id="page-concert">
-    <h1 class="page-title">Concert</h1>
+    <h1 class="page-title" data-i="nav.concert">Concert</h1>
     <div class="grid" id="grid-concert"></div>
   </section>
 
@@ -406,16 +421,16 @@ try{
           </svg>
         </button>
       </div>
-      <p class="hint">Click the paper plane</p>
+      <p class="hint" data-i="c.hint">Click the paper plane</p>
       <dl class="contact-meta">
-        <div><dt>Phone</dt><dd><a id="c-phone"></a></dd></div>
+        <div><dt data-i="c.phone">Phone</dt><dd><a id="c-phone"></a></dd></div>
         <div><dt>Instagram</dt><dd><a id="c-insta" target="_blank" rel="noopener"></a></dd></div>
       </dl>
     </div>
   </section>
 </main>
 
-<footer>© <span id="year"></span> Mees Putman</footer>
+<footer>© <span id="year"></span> Mees Putman<button class="lang-btn foot" type="button" aria-label="Language / Taal"></button><a class="foot-switch fs-music" href="#music" data-i="nav.music">Music</a><a class="foot-switch fs-photo" href="#home" data-i="nav.photo">Photography</a></footer>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
   <button class="x" aria-label="Close">&times;</button>
@@ -458,6 +473,52 @@ const MUSIC = {
   book: "Looking for live music at your venue or event? Mees plays solo projects and in duo with pianist Samuel Frerichs. Send a message and we'll figure it out."
 };
 
+const I = {
+  "tag.photo":   ["Photography &amp; Cinematography", "Fotografie &amp; Cinematografie"],
+  "tag.music":   ["Trumpet &amp; Flugelhorn", "Trompet &amp; Flugelhorn"],
+  "nav.people":  ["People", "Mensen"],
+  "nav.street":  ["Street", "Straat"],
+  "nav.concert": ["Concert", "Concert"],
+  "nav.contact": ["Contact", "Contact"],
+  "nav.music":   ["Music", "Muziek"],
+  "nav.photo":   ["Photography", "Fotografie"],
+  "nav.about":   ["About", "Over"],
+  "nav.listen":  ["Listen", "Luister"],
+  "nav.book":    ["Book", "Boeken"],
+  "ch.photo":    ["Photography", "Fotografie"],
+  "ch.music":    ["Music", "Muziek"],
+  "ch.enter":    ["Enter &rarr;", "Ga naar &rarr;"],
+  "m.touch":     ["Get in touch", "Neem contact op"],
+  "m.empty":     ["Recordings coming soon.", "Opnames volgen binnenkort."],
+  "h.sticker":   ["Open for projects", "Open voor projecten"],
+  "h.see":       ["See the work", "Bekijk het werk"],
+  "h.work":      ["Selected work", "Geselecteerd werk"],
+  "h.about":     ["About", "Over mij"],
+  "c.hint":      ["Click the paper plane", "Klik op het papieren vliegtuigje"],
+  "c.phone":     ["Phone", "Telefoon"],
+  "empty":       ["No photos yet.", "Nog geen foto's."]
+};
+let LANG = "en";
+try { LANG = localStorage.getItem("lang") || ""; } catch(e){}
+if (LANG !== "nl" && LANG !== "en") LANG = /^nl/i.test(navigator.language || "") ? "nl" : "en";
+const t = k => I[k][LANG === "nl" ? 1 : 0];
+const gal = g => t("nav." + g);
+
+SITE.about_nl = [
+  "Mijn naam is Mees Putman, fotograaf en filmmaker uit Utrecht, gedreven door een oog voor beeld dat teruggaat zo lang als ik me kan herinneren. Het begon luchtig: vrienden filmen, fotograferen wat me opviel, lang voordat ik het als meer dan een hobby zag. Die nieuwsgierigheid groeide langzaam uit tot een echte fascinatie voor sfeer, beweging en energie.",
+  "Of ik nu een spontane straatscène vastleg, een liveshow of een rustig portret, ik probeer altijd te vangen hoe een moment echt voelde; eerlijk, levend en trouw aan de sfeer waarin het gebeurde.",
+  "Altijd op zoek naar oprechte verhalen om te vertellen, sta ik open voor nieuwe samenwerkingen en projecten in Nederland en daarbuiten. Neem gerust contact op.",
+  "Kijk gerust even rond."
+];
+MUSIC.about_nl = [
+  "Trompettist en flugelhornspeler Mees Putman is een van de veelbelovende jonge stemmen binnen de Nederlandse jazzscene. Naast muziek werkt hij als fotograaf en filmmaker.",
+  "Muziek was er van jongs af aan: op de Kathedrale Koorschool Utrecht kreeg hij elke dag zang-, koor- en muziekles. Op zijn negende begon hij met trompet, bij Jon Staekenborg. Van 2020 tot 2022 deed hij mee aan Trajectum, het jongtalentenprogramma van de Utrechtse muziekschool DUMS, waar Paul van de Calseijde en Gerben Klein Willink hem band- en ensembleles gaven.",
+  "Sinds 2022 studeert Mees aan het Junior Jazz College van het Conservatorium van Amsterdam, waar Suzan Veneman zijn hoofdvakdocent is. Daarvoor had hij les van Niels Tausk en Robbert Scherpenisse.",
+  "Hij speelt in drie van de vijf edities van het Jong Jazz Orchestra of the Concertgebouw onder leiding van Chris Muller. Op zijn zestiende debuteerde hij als trompettist van het orkest in het Koninklijk Concertgebouw, en later speelde hij met het Junior Jazz College in de Grote Zaal. Ook speelt Mees in de band van componist en singer-songwriter Linde Geboers.",
+  "Samen met pianist en componist Samuel Frerichs vormt hij het <strong>Putman &amp; Frerichs Duo</strong>. Ze leerden elkaar kennen in het Jong Jazz Orchestra of the Concertgebouw. Met trompet en piano creëren ze een eigen sound waarin interactie en improvisatie centraal staan. Het duo varieert tussen eigen arrangementen van jazzstandards, eigen composities en moderne jazz, en laat altijd ruimte voor het moment."
+];
+MUSIC.book_nl = "Op zoek naar livemuziek voor je zaak of evenement? Mees speelt solo en in duo met pianist Samuel Frerichs. Stuur een bericht en we kijken wat er mogelijk is.";
+
 const PHOTOS = {
   hero:     "photos/home/hero.jpg",
   slides:   [],
@@ -473,10 +534,6 @@ const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const $ = id => document.getElementById(id);
 
 $("site-name").innerHTML = SITE.name.map(w => `<span>${w}</span>`).join("");
-$("site-tagline").textContent = SITE.tagline;
-$("about-text").innerHTML =
-  SITE.about.map(p => `<p>${p}</p>`).join("") +
-  `<div class="btn-row"><a class="btn" href="#contact">Get in touch</a></div>`;
 $("year").textContent = new Date().getFullYear();
 
 $("c-phone").textContent = SITE.phone;
@@ -550,7 +607,7 @@ async function showSlide(i){
   el.classList.add("on");
   si = i;
   slideCount.textContent = slides.length > 1 ? String(i + 1).padStart(2, "0") + " / " + String(slides.length).padStart(2, "0") : "";
-  if (s.label){ slideLabel.textContent = s.label + " →"; slideLabel.href = "#" + s.label.toLowerCase(); }
+  if (s.label){ slideLabel.textContent = gal(s.label.toLowerCase()) + " →"; slideLabel.href = "#" + s.label.toLowerCase(); }
   else { slideLabel.textContent = ""; }
   if (slides.length > 1) ensureSlide((i + 1) % slides.length);
   return true;
@@ -596,7 +653,7 @@ async function buildWork(){
     const a = document.createElement("a");
     a.className = "row";
     a.href = "#" + n;
-    a.innerHTML = `<span class="row-name">${n[0].toUpperCase() + n.slice(1)}</span>
+    a.innerHTML = `<span class="row-name" data-i="nav.${n}"></span>
       <span class="thumb"><img src="${src}" alt="" loading="lazy" decoding="async"></span>`;
     box.appendChild(a);
   });
@@ -618,7 +675,7 @@ async function buildGallery(name){
   galleries[name] = loaded;
 
   if (!loaded.length){
-    grid.innerHTML = `<p class="empty">No photos yet.</p>`;
+    grid.innerHTML = `<p class="empty">${t("empty")}</p>`;
     return;
   }
 
@@ -804,12 +861,9 @@ function update(){
 }
 
 (function buildMusic(){
-  $("m-tagline").textContent = MUSIC.tagline;
-  $("m-about-text").innerHTML = MUSIC.about.map(p => `<p>${p}</p>`).join("");
-  $("m-book-text").textContent = MUSIC.book;
   const box = $("m-videos");
   const ids = MUSIC.videos.map(v => { const m = String(v).match(/(?:v=|youtu\.be\/|embed\/)?([\w-]{11})(?:[?&].*)?$/); return m && m[1]; }).filter(Boolean);
-  if (!ids.length){ box.innerHTML = '<p class="empty" style="text-align:left;padding:0">Recordings coming soon.</p>'; return; }
+  if (!ids.length){ box.innerHTML = '<p class="empty" style="text-align:left;padding:0" data-i="m.empty"></p>'; return; }
   ids.forEach(id => {
     const b = document.createElement("button");
     b.className = "m-video";
@@ -828,6 +882,26 @@ document.addEventListener("click", e => {
   const go = () => { const el = $(a.dataset.scroll); if (el) el.scrollIntoView({ behavior: "smooth" }); };
   if (page !== "music"){ location.hash = "#music"; setTimeout(go, 150); } else go();
 });
+
+function applyLang(){
+  document.documentElement.lang = LANG;
+  document.querySelectorAll("[data-i]").forEach(el => { el.innerHTML = t(el.dataset.i); });
+  $("site-tagline").innerHTML = t("tag.photo");
+  $("about-text").innerHTML =
+    (LANG === "nl" ? SITE.about_nl : SITE.about).map(p => `<p>${p}</p>`).join("") +
+    `<div class="btn-row"><a class="btn" href="#contact">${t("m.touch")}</a></div>`;
+  $("m-about-text").innerHTML = (LANG === "nl" ? MUSIC.about_nl : MUSIC.about).map(p => `<p>${p}</p>`).join("");
+  $("m-book-text").textContent = LANG === "nl" ? MUSIC.book_nl : MUSIC.book;
+  $("brand-tag").innerHTML = t(document.body.dataset.side === "music" ? "tag.music" : "tag.photo");
+  const sl = slides[si];
+  if (sl && sl.label) slideLabel.textContent = gal(sl.label.toLowerCase()) + " →";
+  document.querySelectorAll(".lang-btn").forEach(b => { b.innerHTML = LANG === "nl" ? "<b>NL</b> / EN" : "<b>EN</b> / NL"; });
+}
+document.querySelectorAll(".lang-btn").forEach(b => b.addEventListener("click", () => {
+  LANG = LANG === "nl" ? "en" : "nl";
+  try { localStorage.setItem("lang", LANG); } catch(e){}
+  applyLang();
+}));
 
 const pages = ["choose", "home", "people", "street", "concert", "music", "contact"];
 let lastSide = "photo";
@@ -858,7 +932,7 @@ function render(){
   if (side !== "choose") lastSide = side;
   document.body.dataset.side = side;
   $("brand").href = side === "music" ? "#music" : "#home";
-  $("brand-tag").textContent = side === "music" ? "Trumpet & Flugelhorn" : SITE.tagline;
+  $("brand-tag").innerHTML = t(side === "music" ? "tag.music" : "tag.photo");
   pages.forEach(n => $("page-" + n).classList.toggle("active", n === page));
   document.querySelectorAll(".links a").forEach(a => a.classList.toggle("active", a.dataset.page === page));
   if (PHOTOS[page] && PHOTOS[page].files) buildGallery(page);
@@ -893,8 +967,9 @@ let rz;
 addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(measure, 150); });
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
 
+applyLang();
 render();
-buildWork();
+buildWork().then(applyLang);
 initSlides();
 
 if (matchMedia("(hover: hover) and (pointer: fine)").matches && !ORDER_MODE && !reduced){
