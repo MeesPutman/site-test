@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Mees Putman — Photography &amp; Cinematography</title>
-<meta name="description" content="Mees Putman, photographer and filmmaker based in Utrecht, The Netherlands.">
+<title>Mees Putman — Music &amp; Photography</title>
+<meta name="description" content="Mees Putman, trumpet player and photographer based in Utrecht, The Netherlands.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="tdm-reservation" content="1">
 <meta name="theme-color" content="#401804">
@@ -13,14 +13,14 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mees Putman">
-<meta property="og:title" content="Mees Putman — Photography &amp; Cinematography">
-<meta property="og:description" content="Photographer and filmmaker based in Utrecht, The Netherlands.">
+<meta property="og:title" content="Mees Putman — Music &amp; Photography">
+<meta property="og:description" content="Trumpet player and photographer based in Utrecht, The Netherlands.">
 <meta property="og:url" content="https://meesputman.github.io/">
-<meta property="og:image" content="https://meesputman.github.io/og-image.jpg">
+<meta property="og:image" content="https://meesputman.github.io/og-share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://meesputman.github.io/og-image.jpg">
+<meta name="twitter:image" content="https://meesputman.github.io/og-share.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Montserrat:wght@500;800;900&display=swap" rel="stylesheet">
@@ -199,6 +199,16 @@
   .row:hover .row-name,.row:focus-visible .row-name{transform:translateX(clamp(8px,1.6vw,24px))}
   .row:hover .thumb,.row:focus-visible .thumb{transform:rotate(-5deg) scale(1.08)}
 
+  .clients{position:relative;z-index:5;background:var(--brown);padding:clamp(48px,7vw,96px) var(--pad)}
+  .clients h2{color:var(--gold);font-size:clamp(2rem,4.5vw,3.6rem);margin-bottom:clamp(20px,3vw,36px)}
+  .clients ul{list-style:none}
+  .clients li{border-top:1px solid rgba(243,233,216,.22)}
+  .clients li:last-child{border-bottom:1px solid rgba(243,233,216,.22)}
+  .clients a{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 24px;padding:clamp(14px,1.8vw,22px) 0;text-decoration:none;transition:color .25s}
+  .clients a:hover,.clients a:focus-visible{color:var(--yellow)}
+  .clients b{font:800 clamp(1.25rem,3vw,2.4rem)/1.15 "Montserrat",sans-serif;letter-spacing:-.035em}
+  .clients span{color:var(--muted);font-size:clamp(.9rem,1.2vw,1.05rem)}
+
   .about{position:relative;z-index:5;background:var(--black);padding:clamp(36px,6vw,80px) var(--pad)}
   .about-inner{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(28px,6vw,88px);align-items:center;max-width:1300px;margin:0 auto}
   .about-photo img{width:auto;max-width:100%;height:auto;max-height:min(72vh,720px);max-height:min(72svh,720px)}
@@ -372,6 +382,18 @@ try{
       <div id="work-rows"></div>
     </div>
 
+    <div class="clients" id="clients">
+      <h2 data-i="h.clients">Worked with</h2>
+      <ul>
+        <li><a href="https://emmetcohen.com/" target="_blank" rel="noopener"><b>Emmet Cohen</b><span>TivoliVredenburg</span></a></li>
+        <li><a href="https://consam.nl/" target="_blank" rel="noopener"><b>Conservatorium van Amsterdam</b></a></li>
+        <li><a href="https://www.opera-academy.nl/" target="_blank" rel="noopener"><b>Dutch National Opera Academy</b></a></li>
+        <li><a href="https://www.koncon.nl/" target="_blank" rel="noopener"><b>Koninklijk Conservatorium Den Haag</b></a></li>
+        <li><a href="https://supersonicjazz.nl/artist/chicks" target="_blank" rel="noopener"><b>C.H.I.C.K.S</b><span>Super-Sonic Jazz Festival</span></a></li>
+        <li><a href="https://valvetronic.nl/" target="_blank" rel="noopener"><b>Valvetronic</b><span>Orange Jazz Days</span></a></li>
+      </ul>
+    </div>
+
     <div class="about" id="about">
       <div class="about-inner">
         <div class="about-photo"><img id="img-about" alt="Mees Putman" loading="lazy" decoding="async"></div>
@@ -488,6 +510,7 @@ const I = {
   "h.sticker":   ["Open for projects", "Open voor projecten"],
   "h.see":       ["See the work", "Bekijk het werk"],
   "h.work":      ["Selected work", "Geselecteerd werk"],
+  "h.clients":   ["Worked with", "Gewerkt voor"],
   "h.about":     ["About", "Over mij"],
   "c.hint":      ["Click the paper plane", "Klik op het papieren vliegtuigje"],
   "c.phone":     ["Phone", "Telefoon"],
@@ -507,7 +530,7 @@ SITE.about_nl = [
 ];
 MUSIC.about_nl = [
     "Trompettist Mees Putman (2008) is een jonge muzikant uit Utrecht, actief in de Nederlandse jazzscene. Naast muziek werkt hij als fotograaf en filmmaker.",
-    "Muziek was er van jongs af aan: op de Kathedrale Koorschool Utrecht kreeg hij elke dag zang-, koor- en muziekles. Op zijn negende begon hij met trompet, bij Jón Staekenborg. Hij deed mee aan Trajectum, het jongtalentenprogramma van de Utrechtse muziekschool DUMS, waar hij lessen had van Paul van de Calseijde en Gerben Klein Willink. Ook speelde hij in het Domstad Jeugd Orkest.",
+    "Muziek was er van jongs af aan: op de Kathedrale Koorschool Utrecht kreeg hij elke dag zang-, koor- en muziekles. Op zijn tiende begon hij met trompet, bij Jón Staekenborg. Hij deed mee aan Trajectum, het jongtalentenprogramma van de Utrechtse muziekschool DUMS, waar hij lessen had van Paul van de Calseijde en Gerben Klein Willink. Ook speelde hij in het Domstad Jeugd Orkest.",
     "Sinds 2022 studeert Mees aan het Junior Jazz College van het Conservatorium van Amsterdam, waar Suzan Veneman zijn huidige hoofdvakdocent is. Daarvoor had hij hoofdvakles van Niels Tausk en Robbert Scherpenisse. Hij heeft o.a. ensemblelessen gehad van Alice Leggett, Linus Eppinger, Yoran Vroom, Folkert Oosterbeek en Eran Har Even.",
     "Hij is trompettist in het Jong Jazz Orchestra of the Concertgebouw (Jong JOC) onder leiding van Chris Muller. Op zijn zestiende debuteerde hij met het orkest in het Koninklijk Concertgebouw. Ook speelt Mees in de band van componist en singer-songwriter Linde Geboers.",
     "Samen met pianist componist Samuel Frerichs vormt hij het <strong>Putman &amp; Frerichs Duo</strong>. Ze leerden elkaar kennen in het Jong JOC. Met trompet en piano creëren ze een eigen sound waarin interactie en improvisatie centraal staan. Het duo varieert tussen eigen arrangementen van jazzstandards, eigen composities en moderne jazz, en laat alle ruimte voor improvisatie."
